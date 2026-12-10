@@ -274,14 +274,14 @@
       <p>Ubicación: Salinas, San Luis Potosí, México</p>
       <a class="boton" href="mailto:lore13.6d3@gmail.com">Enviar correo</a>
 
-      <form action="[https://formsubmit.co/lore13.6d3@gmail.com](https://formsubmit.co/lore13.6d3@gmail.com)" method="POST">
-              <label for="nombre">Nombre completo</label> <br>
-              <input type="text" id="Nombre" name="nombre" required> <br>
-              <label for="Correo">Correo</label> <br>
-              <input type="email" id="email" name="email" required> <br>
-              <textarea name="mensaje" id="mensaje"></textarea> <br>
-              <button type="submit">Enviar mensaje</button>
-            </form>
+      <form id="formulario-contacto">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" required>
+        <label for="email">Correo</label>
+        <input type="email" id="email" name="email" required>
+        <textarea name="mensaje" id="mensaje"></textarea>
+        <button type="submit">Enviar mensaje</button>
+      </form>
 
            <a class="boton "href="http://www.facebook.com/regina.zamoro/photos_by" target="_blank" rel="noopener noreferrer">Facebook</a>
           
@@ -293,6 +293,23 @@
     <p>© 2026 Recuerdos y creaciones Lore | Derechos reservados</p>
 
   </footer>
+  <script>
+    const formularioContacto = document.getElementById("formulario-contacto");
+
+    formularioContacto.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+
+      const datosFormulario = new FormData(formularioContacto);
+      const texto = [
+        `Hola, soy ${datosFormulario.get("nombre")}.`,
+        `Correo: ${datosFormulario.get("email")}`,
+        `Mensaje: ${datosFormulario.get("mensaje") || "Sin mensaje adicional."}`
+      ].join("\n");
+
+      const enlaceWhatsApp = `https://wa.me/524961324673?text=${encodeURIComponent(texto)}`;
+      window.open(enlaceWhatsApp, "_blank", "noopener,noreferrer");
+    });
+  </script>
 </body>
 </html>
 
