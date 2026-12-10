@@ -1,0 +1,299 @@
+body{
+  margin: 0;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  background-color: #fbf8f2;
+  background-image:
+    radial-gradient(ellipse at 10% 5%, rgba(235, 210, 218, 0.42), transparent 38%),
+    radial-gradient(ellipse at 90% 30%, rgba(220, 208, 230, 0.38), transparent 42%),
+    linear-gradient(135deg, #fffaf3 0%, #f8f3f5 52%, #f5f1e8 100%);
+  color: #382739;
+  line-height: 2.5;
+}
+*{
+  box-sizing: border-box;
+}
+header{
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
+  grid-template-areas:
+    "logo titulo"
+    "logo lema"
+    "nav nav";
+  align-items: center;
+  justify-items: center;
+  column-gap: 24px;
+  row-gap: 8px;
+  padding: 22px 28px;
+  background: linear-gradient(120deg, #3f174d 0%, #702b80 54%, #a13d79 100%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-top: 0;
+  border-radius: 0 0 30px 30px;
+  box-shadow: 0 10px 28px rgba(56, 39, 57, 0.16);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.logo-header{
+  grid-area: logo;
+  line-height: 0;
+}
+.logo-header img{
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  border-radius: 12px;
+}
+.titulo-header{
+  grid-area: titulo;
+  width: 100%;
+}
+.lema-sitio{
+  grid-area: lema;
+}
+.lema-sitio p{
+  margin: 0;
+  color: #f8e9d1;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+nav{
+  grid-area: nav;
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+nav a{
+  padding: 7px 16px;
+  font-size: 1rem;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  background-color: #fbf4ea;
+  color: #492c4d;
+  font-weight: bold;
+  text-decoration: none;
+  border: 1px solid rgba(248, 233, 209, 0.8);
+  border-radius: 999px;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+nav a:hover,
+nav a:focus-visible{
+  background-color: #ead9c5;
+  color: #382739;
+  transform: translateY(-1px);
+}
+h1{
+  font-size: clamp(2rem, 4vw, 3.125rem);
+  font-family: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  margin: 0;
+  color: #fff8ee;
+  text-shadow: 0 2px 12px rgba(28, 9, 38, 0.28);
+}
+main{
+  margin: 30px auto;
+}
+section{
+  background-color: rgba(255, 253, 249, 0.9);
+  padding: 25px;
+  margin-bottom: 50px;
+  border: 1px solid rgba(112, 67, 109, 0.16);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(56, 39, 57, 0.08);
+}
+#nosotros{
+  background-color: #f0e2ee;
+  background-image:
+    radial-gradient(ellipse at 12% 18%, rgba(255, 255, 255, 0.82), transparent 52%),
+    radial-gradient(ellipse at 88% 82%, rgba(232, 169, 196, 0.34), transparent 50%),
+    linear-gradient(135deg, #fbf2f8 0%, #e3d5ef 52%, #f3dce8 100%);
+  border-color: rgba(92, 54, 117, 0.24);
+}
+#contacto{
+  background-color: #e4d3f0;
+  background-image:
+    radial-gradient(ellipse at 12% 16%, rgba(255, 255, 255, 0.58), transparent 48%),
+    radial-gradient(ellipse at 88% 84%, rgba(164, 127, 198, 0.3), transparent 48%),
+    linear-gradient(125deg, #f6effb 0%, #d7c1ed 52%, #edd9f0 100%);
+  border-color: rgba(92, 54, 117, 0.3);
+}
+.productos{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.producto{
+  flex: 0 1 220px;
+  border: 2px solid rgb(182, 68, 216);
+  border-radius: 10px;
+  padding: 20px;
+  background-color: rgb(215, 182, 247);
+  text-align: center;
+  justify-content: center;
+}
+.producto img{
+  max-width: 100%;
+  height: auto;
+}
+.producto-catalogo{
+  flex: 1 1 calc((100% - 36px) / 3);
+  min-width: 0;
+  text-align: left;
+}
+.producto-catalogo summary{
+  cursor: pointer;
+  text-align: center;
+}
+.producto-catalogo summary h3{
+  margin-top: 0;
+}
+.producto-catalogo summary img{
+  display: block;
+  margin: 0 auto;
+}
+.producto-catalogo summary .portada-tenis{
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  border: 5px solid white;
+  border-radius: 16px;
+  box-shadow: 0 8px 18px rgba(50, 6, 59, 0.25);
+}
+.producto-catalogo summary::marker{
+  color: rgb(112, 8, 138);
+}
+.texto-expandir{
+  display: block;
+  font-weight: bold;
+  text-decoration: underline;
+}
+.catalogo-modelos{
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgb(182, 68, 216);
+}
+.categoria-modelos + .categoria-modelos{
+  margin-top: 20px;
+}
+.categoria-modelos h4{
+  margin: 0 0 10px;
+}
+.modelos-grid{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.modelo{
+  flex: 0 1 200px;
+  padding: 12px;
+  border: 1px solid rgb(182, 68, 216);
+  border-radius: 10px;
+  background-color: rgb(215, 182, 247);
+  text-align: center;
+}
+.modelo img{
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.modelo h5{
+  margin: 8px 0 0;
+}
+.sin-modelos{
+  margin: 0;
+  padding: 12px;
+  border: 1px dashed rgb(112, 8, 138);
+  border-radius: 8px;
+}
+.instrucciones-modelos{
+  margin: 20px 0 0;
+  font-size: 0.9rem;
+}
+.boton {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px;
+  font-size: x-large;
+}
+#contacto form{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 420px;
+  margin-top: 16px;
+}
+#contacto label{
+  font-weight: bold;
+  margin-top: 4px;
+}
+#contacto input,
+#contacto textarea{
+  padding: 10px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: medium;
+}
+footer{
+  background-color: rgb(157, 58, 177);
+  color: azure;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+@media (max-width: 900px){
+  .producto-catalogo{
+    flex-basis: calc((100% - 18px) / 2);
+  }
+}
+@media (max-width: 600px){
+  header{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 16px;
+  }
+  .logo-header{
+    display: block;
+  }
+  .logo-header img{
+    width: 110px;
+  }
+  h1{
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+  }
+  nav{
+    gap: 10px;
+    margin-top: 0;
+  }
+  main{
+    margin: 18px auto;
+  }
+  section{
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+  .producto{
+    padding: 14px;
+  }
+  .producto-catalogo{
+    flex-basis: 100%;
+  }
+  .modelo{
+    flex-basis: 160px;
+    padding: 10px;
+  }
+  .modelo img{
+    height: 190px;
+  }
+  #contacto input,
+  #contacto textarea{
+    width: 100%;
+  }
+  footer{
+    padding: 10px 16px;
+    text-align: center;
+  }
+}
