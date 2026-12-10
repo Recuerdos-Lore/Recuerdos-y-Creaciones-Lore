@@ -4,7 +4,11 @@ background-color: rgb(216, 180, 250);
 color: rgb(50, 6, 59);
 line-height:2.5;
 }
+*{
+  box-sizing: border-box;
+}
 header{
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -15,6 +19,18 @@ header{
   border-radius: 45px;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 
+}
+.logo-header{
+  position: absolute;
+  top: 50%;
+  left: 24px;
+  transform: translateY(-50%);
+  line-height: 0;
+}
+.logo-header img{
+  display: block;
+  width: 200px;
+  height: auto;
 }
 header p{
   color: beige;
@@ -66,6 +82,84 @@ section{
   text-align: center;
   justify-content: center;
 }
+.producto img{
+  max-width: 100%;
+  height: auto;
+}
+.producto-catalogo{
+  flex: 1 1 100%;
+  text-align: left;
+}
+.producto-catalogo summary{
+  cursor: pointer;
+  text-align: center;
+}
+.producto-catalogo summary h3{
+  margin-top: 0;
+}
+.producto-catalogo summary img{
+  display: block;
+  margin: 0 auto;
+}
+.producto-catalogo summary .portada-tenis{
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  border: 5px solid white;
+  border-radius: 16px;
+  box-shadow: 0 8px 18px rgba(50, 6, 59, 0.25);
+}
+.producto-catalogo summary::marker{
+  color: rgb(112, 8, 138);
+}
+.texto-expandir{
+  display: block;
+  font-weight: bold;
+  text-decoration: underline;
+}
+.catalogo-modelos{
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgb(182, 68, 216);
+}
+.categoria-modelos + .categoria-modelos{
+  margin-top: 20px;
+}
+.categoria-modelos h4{
+  margin: 0 0 10px;
+}
+.modelos-grid{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.modelo{
+  flex: 0 1 200px;
+  padding: 12px;
+  border: 1px solid rgb(182, 68, 216);
+  border-radius: 10px;
+  background-color: rgb(215, 182, 247);
+  text-align: center;
+}
+.modelo img{
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.modelo h5{
+  margin: 8px 0 0;
+}
+.sin-modelos{
+  margin: 0;
+  padding: 12px;
+  border: 1px dashed rgb(112, 8, 138);
+  border-radius: 8px;
+}
+.instrucciones-modelos{
+  margin: 20px 0 0;
+  font-size: 0.9rem;
+}
 .boton {
   display: inline-block;
   margin-top: 15px;
@@ -93,4 +187,62 @@ footer{
   background-color: rgb(157, 58, 177);
   color: azure;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+@media (max-width: 600px){
+  header{
+    border-radius: 0 0 24px 24px;
+    padding: 18px 16px;
+    gap: 12px;
+  }
+  .logo-header{
+    position: static;
+    transform: none;
+  }
+  .logo-header img{
+    width: 110px;
+  }
+  h1{
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+  }
+  .lema-sitio p{
+    margin: 0;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  nav{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  nav a{
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 1rem;
+  }
+  main{
+    margin: 18px auto;
+  }
+  section{
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+  .producto{
+    padding: 14px;
+  }
+  .modelo{
+    flex-basis: 160px;
+    padding: 10px;
+  }
+  .modelo img{
+    height: 190px;
+  }
+  #contacto input,
+  #contacto textarea{
+    width: 100%;
+  }
+  footer{
+    padding: 10px 16px;
+    text-align: center;
+  }
 }
